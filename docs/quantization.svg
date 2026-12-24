@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Bar chart: share of an edit kept in Q8_0, Q5_1 and Q4_K at four strengths">
+<rect width="1200" height="440" rx="18" fill="#0a1226"/>
+<text x="50" y="48" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#ffffff">A small edit can get lost in the file format</text>
+<text x="50" y="74" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">Share of an edit that is left after rounding back to the format. Random direction removed from 64 columns of three real tensors</text>
+<rect x="50" y="94" width="14" height="14" rx="3" fill="#5fd0ff"/><text x="72" y="106" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eefc">Q8_0</text>
+<rect x="160" y="94" width="14" height="14" rx="3" fill="#ffa64d"/><text x="182" y="106" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eefc">Q5_1</text>
+<rect x="270" y="94" width="14" height="14" rx="3" fill="#c084fc"/><text x="292" y="106" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#e8eefc">Q4_K</text>
+<line x1="90" y1="390" x2="1160" y2="390" stroke="#1b2747"/><text x="80" y="394.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8fa3cf" text-anchor="end">0%</text>
+<line x1="90" y1="330" x2="1160" y2="330" stroke="#1b2747"/><text x="80" y="334.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8fa3cf" text-anchor="end">25%</text>
+<line x1="90" y1="270" x2="1160" y2="270" stroke="#1b2747"/><text x="80" y="274.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8fa3cf" text-anchor="end">50%</text>
+<line x1="90" y1="210" x2="1160" y2="210" stroke="#1b2747"/><text x="80" y="214.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8fa3cf" text-anchor="end">75%</text>
+<line x1="90" y1="150" x2="1160" y2="150" stroke="#1b2747"/><text x="80" y="154.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8fa3cf" text-anchor="end">100%</text>
+<path d="M125 390V156.4q0-4 4-4h58q4 0 4 4V390z" fill="#5fd0ff"/><text x="158" y="144.4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">99%</text>
+<path d="M195 390V223.6q0-4 4-4h58q4 0 4 4V390z" fill="#ffa64d"/><text x="228" y="211.6" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">71%</text>
+<path d="M265 390V319.6q0-4 4-4h58q4 0 4 4V390z" fill="#c084fc"/><text x="298" y="307.6" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">31%</text>
+<text x="228" y="414" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#b9c7e6" text-anchor="middle">the edit as computed</text>
+<path d="M392 390V154.0q0-4 4-4h58q4 0 4 4V390z" fill="#5fd0ff"/><text x="425" y="142" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">100%</text>
+<path d="M462 390V173.2q0-4 4-4h58q4 0 4 4V390z" fill="#ffa64d"/><text x="495" y="161.2" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">92%</text>
+<path d="M532 390V214.0q0-4 4-4h58q4 0 4 4V390z" fill="#c084fc"/><text x="565" y="202.0" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">75%</text>
+<text x="495" y="414" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#b9c7e6" text-anchor="middle">2 times stronger</text>
+<path d="M659 390V154.0q0-4 4-4h58q4 0 4 4V390z" fill="#5fd0ff"/><text x="692" y="142" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">100%</text>
+<path d="M729 390V154.0q0-4 4-4h58q4 0 4 4V390z" fill="#ffa64d"/><text x="762" y="142" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">100%</text>
+<path d="M799 390V158.8q0-4 4-4h58q4 0 4 4V390z" fill="#c084fc"/><text x="832" y="146.8" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">98%</text>
+<text x="762" y="414" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#b9c7e6" text-anchor="middle">6 times stronger</text>
+<path d="M926 390V154.0q0-4 4-4h58q4 0 4 4V390z" fill="#5fd0ff"/><text x="959" y="142" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">100%</text>
+<path d="M996 390V154.0q0-4 4-4h58q4 0 4 4V390z" fill="#ffa64d"/><text x="1029" y="142" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">100%</text>
+<path d="M1066 390V156.4q0-4 4-4h58q4 0 4 4V390z" fill="#c084fc"/><text x="1099" y="144.4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e8eefc" text-anchor="middle">99%</text>
+<text x="1029" y="414" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#b9c7e6" text-anchor="middle">20 times stronger</text>
+</svg>

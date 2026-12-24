@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Diagram: activations, direction, edit, recipe, engine, control and checks">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5fd0ff"/></marker></defs>
+<rect width="1200" height="400" rx="18" fill="#0a1226"/>
+<rect x="40" y="50" width="250" height="104" rx="12" fill="#0d1730" stroke="#8fa3cf" stroke-width="1.5"/><text x="58" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Activations</text>
+<text x="58" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">States with the behavior and</text>
+<text x="58" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">without it, from your engine.</text>
+<rect x="335" y="50" width="250" height="104" rx="12" fill="#0d1730" stroke="#5fd0ff" stroke-width="1.5"/><text x="353" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Direction</text>
+<text x="353" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">The line that separates the</text>
+<text x="353" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">two groups, and how stable it is.</text>
+<rect x="630" y="50" width="250" height="104" rx="12" fill="#0d1730" stroke="#ffa64d" stroke-width="1.5"/><text x="648" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Edit</text>
+<text x="648" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">A low-rank change for one</text>
+<text x="648" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">tensor: dW = U Vᵀ.</text>
+<rect x="925" y="50" width="235" height="104" rx="12" fill="#0d1730" stroke="#ffd166" stroke-width="1.5"/><text x="943" y="83" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Recipe (.npz)</text>
+<text x="943" y="108" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">The edits, the dose and the</text>
+<text x="943" y="129" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">fingerprint of the weight.</text>
+<rect x="925" y="250" width="235" height="104" rx="12" fill="#0d1730" stroke="#5fe08a" stroke-width="1.5"/><text x="943" y="283" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Your engine</text>
+<text x="943" y="308" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">Adds the matrix. One call</text>
+<text x="943" y="329" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">puts the weight back.</text>
+<rect x="630" y="250" width="250" height="104" rx="12" fill="#0d1730" stroke="#c084fc" stroke-width="1.5"/><text x="648" y="283" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Random control</text>
+<text x="648" y="308" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">Same size, random direction.</text>
+<text x="648" y="329" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">The edit has to beat it.</text>
+<rect x="335" y="250" width="250" height="104" rx="12" fill="#0d1730" stroke="#ff7a7a" stroke-width="1.5"/><text x="353" y="283" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#ffffff">Checks</text>
+<text x="353" y="308" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">What is left after quantizing,</text>
+<text x="353" y="329" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#8fa3cf">what changed that should not.</text>
+<line x1="292" y1="102" x2="331" y2="102" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="587" y1="102" x2="626" y2="102" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="882" y1="102" x2="921" y2="102" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1042" y1="156" x2="1042" y2="246" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="923" y1="302" x2="884" y2="302" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="628" y1="302" x2="589" y2="302" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)"/>
+<line x1="925" y1="156" x2="800" y2="246" stroke="#5fd0ff" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 5"/>
+</svg>
