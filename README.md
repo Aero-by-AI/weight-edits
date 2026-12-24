@@ -148,6 +148,7 @@ python check_on_gguf.py /path/to/libggml-base.so /path/to/model.gguf
 | --- | --- |
 | `recipe` | The portable edit file: fingerprint of the original weight, dose, and a random control of the same size. |
 | `engine` | What each method needs from an engine, with safe apply and undo. |
+| `edits.trigger_write` | Pushes the output toward a target, in proportion to how much the input points at a trigger. |
 | `directions.separation`, `directions.stability` | Say whether a direction separates anything or is just noise. |
 | `quantize.smallest_dose` | Finds the smallest dose that survives the format of the file. |
 | `ggml` | Runs an edit through any GGML format, with the quantizer of GGML itself. |
