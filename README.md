@@ -155,6 +155,16 @@ python check_on_gguf.py /path/to/libggml-base.so /path/to/model.gguf
 | `check_on_gguf.py` | Checks the methods on the real tensors of a model, only reading the file. |
 | The two results above | The gate test on Flash-Next and the quantization measurements. |
 
+### The idea behind these tools
+
+Editing the weights of a model in real time, directly in GPU memory while it runs, is the idea by Aero-by-AI that started all of this. It became [live-weights](https://github.com/Aero-by-AI/live-weights). Other ideas of ours in that project:
+
+- **Partial load:** start from a nearly empty model and pull in only the weights you want.
+- **Environment:** a cage where the model studies and edits its own weights.
+- **Tensor names:** the model names its own parts, from what breaks when each one is zeroed.
+- **Pruning by arithmetic:** cut pieces of the model for as long as harder and harder sums stay exact.
+- **The path of a question:** follow each word through the layers, drawn over the weights.
+
 ### From others
 
 Everything was rewritten in numpy; no third-party file was copied. We did not reproduce the numbers reported by the authors.
