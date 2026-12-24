@@ -140,6 +140,22 @@ python check_on_gguf.py /path/to/libggml-base.so /path/to/model.gguf
 
 ## Credits
 
+### Made by Aero-by-AI
+
+**weight-edits** is created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI). These parts are our own work:
+
+| Tool | What it does |
+| --- | --- |
+| `recipe` | The portable edit file: fingerprint of the original weight, dose, and a random control of the same size. |
+| `engine` | What each method needs from an engine, with safe apply and undo. |
+| `directions.separation`, `directions.stability` | Say whether a direction separates anything or is just noise. |
+| `quantize.smallest_dose` | Finds the smallest dose that survives the format of the file. |
+| `ggml` | Runs an edit through any GGML format, with the quantizer of GGML itself. |
+| `check_on_gguf.py` | Checks the methods on the real tensors of a model, only reading the file. |
+| The two results above | The gate test on Flash-Next and the quantization measurements. |
+
+### From others
+
 Everything was rewritten in numpy; no third-party file was copied. We did not reproduce the numbers reported by the authors.
 
 | Here | Idea from | License |
@@ -150,11 +166,12 @@ Everything was rewritten in numpy; no third-party file was copied. We did not re
 | `edits.memories`, `edits.joint_memories` | ROME and MEMIT, seen in krexito/weight-space-index | Apache-2.0 |
 | `edits.remove_direction`, `edits.neurons`, per-expert editing | an MIT edit seen in knowing-is-not-committing | Apache-2.0 |
 | `checks.copy_classes`, `checks.copy_cost` | JonnesLin/weight-space-tax | MIT |
+| `checks.beyond_reach` | Yangxinyee/steering-out-of-the-loop | MIT |
 | `checks.check_record` | MIR-1 | Apache-2.0 |
 | `quantize.kept` | a finding of Gemma-WSP-Research | MIT |
 | `checks.route_ratio`, `directions.clip_outliers` | heretic-gguf: the idea only, our own code | AGPL-3.0 |
 
-## Related
+## Other tools by Aero-by-AI
 
 - [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
 - [weight-shapes](https://github.com/Aero-by-AI/weight-shapes): see the weights of a model as shapes.
