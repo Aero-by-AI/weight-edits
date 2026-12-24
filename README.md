@@ -1,10 +1,80 @@
-# weight-edits
+<p align="center"><img src="docs/banner.svg" alt="weight-edits: small, portable, reversible changes to the weights of a language model" width="100%"></p>
 
-Edit the weights of a language model with small, portable, reversible changes. A numpy library: no PyTorch, no engine, no model required.
+<p align="center">
+<img alt="status: experimental" src="https://img.shields.io/badge/status-experimental-ffa64d">
+<img alt="platform: Linux and Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows-3a7bd5">
+<img alt="only needs numpy" src="https://img.shields.io/badge/needs-numpy-5fd0ff">
+<img alt="no training" src="https://img.shields.io/badge/training-none-5fe08a">
+<img alt="python 3.10 or newer" src="https://img.shields.io/badge/python-3.10%2B-8fa3cf">
+<a href="https://www.paypal.com/donate?hosted_button_id=W2V4UD4SEXW6J"><img alt="donate with PayPal" src="https://img.shields.io/badge/donate-PayPal-0070ba?logo=paypal&logoColor=white"></a>
+</p>
+
+**weight-edits** changes the weights of a language model with small, portable, reversible edits. It is a numpy library: no PyTorch, no engine and no model required.
 
 Every method returns a low-rank change, `dW = U V^T`, for one tensor. Changes are grouped in a **recipe**, a small `.npz` file that carries the fingerprint of the original weight and refuses to be applied to anything else. Whoever writes to the engine only has to add a matrix.
 
-## Example
+[What is inside](#what-is-inside) · [Results](#results-so-far) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
+
+## Why
+
+Published methods for editing weights usually come tied to one training framework, one model and one script. Here each one is a function that takes matrices and returns a matrix.
+
+- **Portable:** a recipe is one small file, and any engine that can add a matrix can apply it.
+- **Reversible:** applying a recipe gives you back the function that undoes it.
+- **Hard to fool yourself:** one call makes a random edit of the same size, so you can see whether yours does anything special.
+
+## What is inside
+
+| Module | What it does |
+|---|---|
+| `directions` | Find the direction of a behavior from activations; measure how well it separates and whether it is just noise. |
+| `edits` | Remove a direction, pick the neurons that write it, store one or many memories (ROME, MEMIT), change only a few neurons. |
+| `conditional` | Edits that act only on a topic, written inside the weight: a proportional switch, and a gate built from a little-used neuron. |
+| `quantize` | How much of an edit survives going back to Q8_0, BF16 or, through `ggml`, other GGML formats. |
+| `loops` | Find where generated text starts repeating itself. |
+| `checks` | What to look at after an edit: cost on copied text, new against unlocked ability, routing, completeness of the record. |
+| `recipe` | The file format, the dose, and the random control of the same size. |
+| `engine` | What each method needs from an engine, and safe apply and undo. |
+
+Methods work on dense matrices; most also take one expert of a mixture-of-experts tensor (`expert=`).
+
+## Results so far
+
+Both come from one model, Qwen3.8 Flash-Next, on one machine. Treat them as a first look, not a benchmark.
+
+### Changing one fact and leaving the neighbors alone
+
+A gate (`conditional.gate`) was written into a single neuron of the last layer (shared expert) of the loaded model, to make it say that the capital of Australia is Darwin. It was built from 16 ways of asking and tested on questions it had never seen, mostly in Portuguese:
+
+| | Original | With the gate | Random gate, same size |
+|---|---|---|---|
+| New ways of asking, answered "Darwin" | 0 of 12 | **11 of 12** | 0 of 12 |
+| Nearby questions with the same answer as before | reference | 14 of 14 | 14 of 14 |
+| Everyday questions with the same answer as before | reference | 16 of 16 | 16 of 16 |
+
+The one that failed asked for a full sentence instead of just the name. Answers were compared over their first 10 to 20 tokens.
+
+### A small edit can disappear in quantization
+
+An edit is computed in full precision but has to live in the format of the file. The coarser the format, the more of a small edit is rounded away, so check with `quantize.kept` before you trust one.
+
+<p align="center"><img src="docs/quantization.svg" alt="Bar chart: share of an edit kept in Q8_0, Q5_1 and Q4_K at four strengths" width="100%"></p>
+
+As computed, the edit keeps 99% in Q8_0, 71% in Q5_1 and 31% in Q4_K. Rounding also adds noise, and at that strength the noise is larger than the edit itself in Q5_1 and Q4_K. The script is [`check_on_gguf.py`](check_on_gguf.py), which only reads the model file.
+
+## Quick start
+
+You need Python 3.10 or newer. Tested on Linux and Windows 11 with Python 3.14.
+
+```
+git clone https://github.com/Aero-by-AI/weight-edits
+cd weight-edits
+pip install -r requirements.txt
+```
+
+To use it in your own project, copy the `weight_edits` folder next to your code.
+
+This example hides a direction in random data, finds it, removes it from a weight and undoes the edit:
 
 ```python
 import numpy as np
@@ -29,40 +99,44 @@ assert np.array_equal(model.weight("blk.0.out"), W)
 control = recipe.random_control()                      # same size, random direction: compare against it
 ```
 
-Install: copy the `weight_edits` folder next to your code and `pip install numpy`. Python 3.10 or newer; tested on Linux and Windows 11 with Python 3.14.
+It prints about `2.34 -> 7.8e-08`: the direction is gone from the weight.
 
-## What is inside
-
-| Module | What it does |
-| --- | --- |
-| `directions` | find the direction of a behavior from activations; measure how well it separates and whether it is just noise |
-| `edits` | remove a direction, pick the neurons that write it, store one or many memories (ROME, MEMIT), change only a few neurons |
-| `conditional` | edits that act only on a topic, written inside the weight: a proportional switch and a gate built from a little-used neuron |
-| `quantize` | how much of an edit survives going back to Q8_0, BF16 or, through `ggml`, other GGML formats |
-| `loops` | find where generated text starts repeating itself |
-| `checks` | what to look at after an edit: cost on copied text, new against unlocked ability, routing, completeness of the record |
-| `recipe` | the file format, dose, and the random control of the same size |
-| `engine` | what each method needs from an engine, and safe apply and undo |
-
-Methods work on dense matrices; most also take one expert of a mixture-of-experts tensor (`expert=`).
-
-## Plug in your engine
+<details>
+<summary><b>Plug in your engine</b></summary>
 
 Write a class with `weight(tensor, expert=None)` and `put(tensor, matrix, expert=None)`. `engine.MemoryEngine` is the template. `engine.missing_for({"read", "write", ...})` lists, for each method, what your engine still lacks.
+</details>
 
-## What it does not do
-
-- It does not collect activations: they come from your engine, one token per row.
-- It does not promise that an edit helps. Always compare with `recipe.random_control()` and with prompts that were not used to build the edit.
-- A small edit can disappear in quantization. Check with `quantize.kept` before you trust it.
-
-## Test
+<details>
+<summary><b>Run the tests</b></summary>
 
 ```
 python test_weight_edits.py
 ```
 
-23 tests on synthetic data; one compares with scipy and is skipped if scipy is missing. `check_on_gguf.py` reads real tensors from a GGUF file and shows how much of an edit survives in each format; it needs the `gguf` package and a compiled `libggml-base`.
+23 tests on synthetic data; one compares with scipy and is skipped if scipy is missing.
+
+`check_on_gguf.py` reads real tensors from a GGUF file and shows how much of an edit survives in each format. It needs the `gguf` package and a compiled `libggml-base`:
+
+```
+python check_on_gguf.py /path/to/libggml-base.so /path/to/model.gguf
+```
+</details>
+
+## How it works
+
+<p align="center"><img src="docs/how-it-works.svg" alt="Diagram: activations, direction, edit, recipe, engine, random control and checks" width="100%"></p>
+
+1. Your engine gives the activations, one token per row, with and without the behavior.
+2. The library finds the direction between the two groups and says whether it is stable or just noise.
+3. An edit turns that direction into `dW` for one tensor, and the recipe stores it with the fingerprint of the weight.
+4. Your engine adds the matrix. You compare with the random control, then keep it or undo it.
+
+## Limits
+
+- **It does not collect activations.** They come from your engine.
+- **It does not promise that an edit helps.** Always compare with `recipe.random_control()` and with prompts that were not used to build the edit.
+- **A small edit can vanish.** See [the chart above](#a-small-edit-can-disappear-in-quantization).
 
 ## Credits
 
@@ -79,6 +153,12 @@ Everything was rewritten in numpy; no third-party file was copied. We did not re
 | `checks.check_record` | MIR-1 | Apache-2.0 |
 | `quantize.kept` | a finding of Gemma-WSP-Research | MIT |
 | `checks.route_ratio`, `directions.clip_outliers` | heretic-gguf: the idea only, our own code | AGPL-3.0 |
+
+## Related
+
+- [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
+- [weight-shapes](https://github.com/Aero-by-AI/weight-shapes): see the weights of a model as shapes.
+- [moe-scanner](https://github.com/Aero-by-AI/moe-scanner): look inside every expert of a GGUF model without loading it.
 
 ## Support this project
 
