@@ -79,3 +79,9 @@ Everything was rewritten in numpy; no third-party file was copied. We did not re
 | `checks.check_record` | MIR-1 | Apache-2.0 |
 | `quantize.kept` | a finding of Gemma-WSP-Research | MIT |
 | `checks.route_ratio`, `directions.clip_outliers` | heretic-gguf: the idea only, our own code | AGPL-3.0 |
+
+## Support this project
+
+Help me improve my lab, my experiments and these tools. Every donation goes to equipment, RAM and the electricity bill.
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate?hosted_button_id=W2V4UD4SEXW6J)
