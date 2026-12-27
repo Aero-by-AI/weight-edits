@@ -84,6 +84,13 @@ class Directions(unittest.TestCase):
         u = di.protect(u1(np.ones(30)), X, 1)
         self.assertLess((X - X.mean(0) @ np.eye(30)).std(0)[0] * abs(u[0]), .1)
 
+    def test_pairs_refuse_unmatched_groups(self):
+        with self.assertRaises(ValueError):
+            di.pairs([[1., 0], [2., 0]], [[0., 0]])
+
+    def test_protect_with_constant_activations_keeps_the_direction(self):
+        self.assertEqual(di.protect([1., 0, 0], np.ones((5, 3)), 4).tolist(), [1., 0, 0])
+
     def test_auc(self):
         a, b = R.integers(0, 5, 40), R.integers(0, 5, 30)
         right = np.mean([(x > y) + .5 * (x == y) for x in a for y in b])
@@ -220,6 +227,15 @@ class Rest(unittest.TestCase):
         self.assertEqual(c, ['new'] * 5 + ['other'] * 2 + ['copy'] * 2)
         r = me.copy_cost(np.zeros(9), np.array([0] * 7 + [1, 3]), c)
         self.assertEqual(r['copy'], dict(worse=2.0, n=2))
+
+    def test_reach_refuses_a_different_number_of_items(self):
+        with self.assertRaises(ValueError):
+            me.beyond_reach([1], [[0, 0, 0]])
+
+    def test_recipe_refuses_a_value_that_does_not_fit_float32(self):
+        r = Recipe('r', 'm', [Term('w', np.array([[1e20]]), np.array([[1e20]]))])
+        with self.assertRaises(ValueError):
+            r.apply('w', np.zeros((1, 1), 'f4'), verify=False)
 
     def test_reach_routes_and_record(self):
         r = me.beyond_reach([1, 1, 0, 1], [[1, 0, 1, 0], [0, 0, 1, 0]])
