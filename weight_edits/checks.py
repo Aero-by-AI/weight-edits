@@ -29,7 +29,10 @@ def beyond_reach(edited, original_samples):
 
     edited [items] right/wrong; original_samples [attempts, items], including attempts with reasoning turned off.
     """
-    e, a = np.asarray(edited, bool), np.atleast_2d(np.asarray(original_samples, bool)).any(0)
+    e, a = np.asarray(edited, bool), np.atleast_2d(np.asarray(original_samples, bool))
+    if e.ndim != 1 or a.ndim != 2 or a.shape[1] != len(e):
+        raise ValueError(f'different items: edited {e.shape}, attempts of the original {a.shape}')
+    a = a.any(0)
     return dict(correct=int(e.sum()), already_reachable=int((e & a).sum()), new=np.flatnonzero(e & ~a).tolist(),
                 lost=np.flatnonzero(~e & a).tolist())
 

@@ -20,7 +20,10 @@ def pairs(pos, neg):
 
     AHA measured that this edits better than the direction that best SEPARATES the groups: separating well is not editing well.
     """
-    d = np.asarray(pos, 'f8') - np.asarray(neg, 'f8')
+    pos, neg = np.asarray(pos, 'f8'), np.asarray(neg, 'f8')
+    if pos.ndim != 2 or pos.shape != neg.shape:
+        raise ValueError(f'matched pairs need the same shape on both sides: {pos.shape} and {neg.shape}')
+    d = pos - neg
     u = unit(d.mean(0))
     return u, float((d @ u > 0).mean())
 
@@ -35,8 +38,11 @@ def clip_outliers(X, q=0.995):
 def protect(u, X, k=4):
     """Remove from u the k directions in which the activations to preserve vary the most (rumination-gate)."""
     X = np.asarray(X, 'f8')
-    V = np.linalg.svd(X - X.mean(0), full_matrices=False)[2][:k]
-    return unit(u - V.T @ (V @ np.asarray(u, 'f8')))
+    u = np.asarray(u, 'f8')
+    _, sv, V = np.linalg.svd(X - X.mean(0), full_matrices=False)
+    rank = int((sv > max(X.shape) * np.finfo('f8').eps * max(sv[0], np.abs(X).max())).sum()) if len(sv) else 0
+    V = V[:min(k, rank)]                                   # only directions with real variation; with none, nothing to remove
+    return unit(u - V.T @ (V @ u))
 
 
 def remove_mean(u, X):

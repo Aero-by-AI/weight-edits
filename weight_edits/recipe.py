@@ -64,7 +64,11 @@ class Recipe:
             now = fingerprint(W)
             if any(t.base and t.base != now for t in mine):
                 raise ValueError(f'{tensor}: this weight is not the original of this recipe')
-        return (W.astype('f8') + sum(t.delta() for t in mine)).astype('f4')
+        with np.errstate(over='ignore', invalid='ignore'):
+            new = (W.astype('f8') + sum(t.delta() for t in mine)).astype('f4')
+        if not np.isfinite(new).all():                     # finite factors can give a product that does not fit float32
+            raise ValueError(f'{tensor}: the edit gives a non-finite value in float32; nothing was written')
+        return new
 
     def random_control(self, seed=0):
         """Control: same tensors, same input side and same norm; only the output direction is random."""
