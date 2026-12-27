@@ -203,6 +203,11 @@ Everything was rewritten in numpy; no third-party file was copied. We did not re
 - [weight-shapes](https://github.com/Aero-by-AI/weight-shapes): see the weights of a model as shapes.
 - [moe-scanner](https://github.com/Aero-by-AI/moe-scanner): look inside every expert of a GGUF model without loading it.
 
+## Updates
+
+- **27 Dec 2026:** License changed to MIT. Recipes with non-finite numbers, unmatched pairs or wrong item counts are refused, and `protect` works with constant activations.
+- **24 Dec 2026:** First public version.
+
 ## Community
 
 Questions, results and ideas are welcome on the [Live weights Discord](https://discord.gg/Xqzf6Md7jb).
