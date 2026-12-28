@@ -115,7 +115,7 @@ Write a class with `weight(tensor, expert=None)` and `put(tensor, matrix, expert
 python test_weight_edits.py
 ```
 
-23 tests on synthetic data; one compares with scipy and is skipped if scipy is missing.
+27 tests on synthetic data; one compares with scipy and is skipped if scipy is missing.
 
 `check_on_gguf.py` reads real tensors from a GGUF file and shows how much of an edit survives in each format. It needs the `gguf` package and a compiled `libggml-base`:
 
@@ -158,25 +158,24 @@ python check_on_gguf.py /path/to/libggml-base.so /path/to/model.gguf
 
 ### The idea behind these tools
 
-Editing the weights of a model in real time, directly in GPU memory while it runs, is the idea by Aero-by-AI that started all of this. It became [live-weights](https://github.com/Aero-by-AI/live-weights). Other ideas of ours in that project:
+Editing the weights of a model in real time, directly in GPU memory while it runs, is the idea by Aero-by-AI that started all of this. It became [live-weights](https://github.com/Aero-by-AI/live-weights). Other ideas of ours in that project, with the name each one has there:
 
-- **Moving layers in real time:** send layers from VRAM to RAM and back while the model stays loaded.
-- **Skeleton:** start the engine from a copy of the model that is almost empty, and pull in only the weights you want.
-- **Environment:** a cage where the model studies and edits its own weights.
-- **A judge made of code:** plain code, not an AI, decides whether an edit made the model better.
-- **Behavior switches:** find the direction of a behavior and turn it on or off.
-- **Answer swap:** change one answer and measure how far the change spreads.
-- **Injection:** put the chosen edits back when the model reloads.
-- **Pruning by arithmetic:** cut pieces of the model for as long as harder and harder sums stay exact.
+- **Partial load:** send layers from VRAM to RAM and back while the model stays loaded, or start the engine from a skeleton, a copy of the model that is almost empty, and pull in only the weights you want.
+- **Agent sandbox:** a closed place where the model studies and edits its own weights.
+- **Validation:** plain code, not an AI, decides whether an edit made the model better.
+- **Pulse:** fix a wrong answer with the smallest change it can find, starting where touching the model helps most.
+- **Steering directions:** find the direction of a behavior and turn it on or off.
+- **Targeted answer edit:** change one answer and measure how far the change spreads.
+- **Persistent edits:** put the chosen edits back when the model reloads.
+- **Expert pruning:** cut pieces of the model for as long as harder and harder sums stay exact.
 - **Tensor names:** the model names its own parts, from what breaks when each one is zeroed.
-- **A map that grows:** every test adds to a map of the model, like charting a brain.
-- **Live activity:** see which parts of the model a question used.
-- **The path of a question:** follow each word through the layers, drawn over the weights.
+- **State map:** every test adds to a map of the model, like charting a brain.
+- **Activation trace:** follow each word through the layers and see which parts of the model a question used.
+- **Debugger:** stop a running model at a layer, look at its state, change it and let it go on.
 
 In progress, not published yet:
 
 - **A language for weights:** a programming language that compiles straight into weight edits, applied while the model is loaded.
-- **Micro-adjustment:** fix a wrong answer with the smallest possible change, at the point where the error starts.
 - **Layer rotation:** turn a whole layer to shorten the way to the answer. An experiment: so far it has not improved the model.
 - **Live region search:** run [Heretic](https://github.com/p-e-w/heretic) (by p-e-w, AGPL-3.0) on a model that is already loaded, to find regions such as emotions. Running it live is our idea; Heretic is not ours.
 
@@ -202,6 +201,12 @@ Everything was rewritten in numpy; no third-party file was copied. We did not re
 - [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
 - [weight-shapes](https://github.com/Aero-by-AI/weight-shapes): see the weights of a model as shapes.
 - [moe-scanner](https://github.com/Aero-by-AI/moe-scanner): look inside every expert of a GGUF model without loading it.
+- [model-inspection](https://github.com/Aero-by-AI/model-inspection): read everything a GGUF file says about a model, and compare two files.
+- [model-debugger](https://github.com/Aero-by-AI/model-debugger): breakpoints for a language model that is already running.
+- [partial-load](https://github.com/Aero-by-AI/partial-load): decide how much of a model is really loaded, while it runs.
+- [eval-mutation](https://github.com/Aero-by-AI/eval-mutation): test your tests by damaging the model on purpose.
+- [gguf-diff](https://github.com/Aero-by-AI/gguf-diff): what changed between two GGUF files, tensor by tensor.
+- [Learn AI](https://github.com/Aero-by-AI/Didactic-AI-Tools-Learn-AI): learn how a model works inside, with interactive 3D pages.
 
 ## Updates
 
@@ -241,3 +246,7 @@ TPh1GhLk9bC9vWNHUDiBszjtZwGUcE8ZvG
 ```
 
 Send more than 0.01 USDT: smaller amounts may not be credited.
+
+## License
+
+[MIT](LICENSE). Copyright (C) 2026 Aero-by-AI.
