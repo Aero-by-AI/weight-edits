@@ -16,6 +16,14 @@ Every method returns a low-rank change, `dW = U V^T`, for one tensor. Changes ar
 
 [What is inside](#what-is-inside) · [Results](#results-so-far) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
 
+<a id="about-the-method"></a>
+
+## About the method: exploratory experimentation
+
+The studies and tests in this repository are done by *exploratory experimentation*: they start from an initial concept, not from ready-made theory, and follow what the experiments show. You cannot reach a completely new place with a manual that already tells you what the road is like and how it works.
+
+So you will find fanciful names and analogies inside scientific parts, sometimes for things that already have a technical name. Here, for example, a *recipe* is a file of low-rank weight changes, and a *gate* is an edit that acts only on one topic. The name shows how the idea was explored. What supports each result is the measurements, controls and limits written next to it.
+
 ## Why
 
 Published methods for editing weights usually come tied to one training framework, one model and one script. Here each one is a function that takes matrices and returns a matrix.
